@@ -1,0 +1,34 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Airflow logs
+airflow/logs/
+
+# Python package metadata
+*.egg-info/
+
+# Generated data and reports
+data/staging/
+data/processed/
+processed_backup/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
