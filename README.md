@@ -1,0 +1,144 @@
+End-to-End Data Quality Analytics Platform
+
+An end-to-end data quality and analytics platform designed to validate, clean, analyze, and monitor synthetic Salesforce CRM data through an automated data pipeline.
+
+Project Overview
+
+This project implements an automated workflow for processing Salesforce CRM data and identifying data quality issues such as missing values, duplicate records, inconsistent values, and anomalies.
+
+It combines Python, SQL, PostgreSQL, Apache Airflow, Docker, and Power BI to transform raw CRM data into structured datasets, quality reports, and actionable business insights.
+
+Architecture
+
+The platform follows an end-to-end workflow:
+
+1. Data Generation: Generate synthetic Salesforce CRM datasets.
+2. Data Validation: Validate source data and database connectivity.
+3. Data Migration: Load and organize data for downstream processing.
+4. Data Cleaning: Handle missing values, duplicates, and inconsistencies.
+5. Data Quality Analysis: Detect and report data quality issues.
+6. Data Analytics: Calculate business KPIs and identify anomalies.
+7. Reporting: Generate automated reports and dashboards.
+
+Technologies Used
+
+* Python – Data processing, cleaning, validation, and analytics.
+* SQL – Database queries and analytical transformations.
+* PostgreSQL – Relational database storage.
+* SQLite – Synthetic source database.
+* Apache Airflow – Workflow orchestration and scheduling.
+* Docker & Docker Compose – Containerized environment.
+* Pandas & NumPy – Data manipulation and analysis.
+* Power BI – Interactive data visualization and reporting.
+* Git & GitHub – Version control and project management.
+
+Dataset
+
+The project uses synthetic Salesforce CRM data containing 13 related tables:
+
+Account, Lead, Contact, User, Opportunity, OpportunityContactRole, OpportunityHistory, Task, Event, Case, Campaign, CampaignMember, and Contract.
+
+Key Features
+
+* Automated end-to-end data pipeline.
+* Data validation and database connectivity checks.
+* Missing value and duplicate detection.
+* Data cleaning and transformation.
+* Referential integrity checks.
+* Statistical analysis and anomaly detection.
+* Business KPI generation.
+* Automated quality reports.
+* Interactive Power BI dashboard.
+
+Project Results
+
+The initial dataset analysis identified:
+
+* 13 source tables.
+* 26,296 original records.
+* 12,325 missing values.
+* 3 duplicate records removed during cleaning.
+* 45 detected opportunity anomalies.
+
+The pipeline generates detailed data quality and analytics reports.
+
+Dashboard
+
+The project includes a Power BI dashboard (Data-Quality-Dashboard.pbix) for exploring data quality metrics and business performance indicators.
+
+Getting Started
+
+Prerequisites
+
+* Docker Desktop
+* Git
+* PostgreSQL 16 (for the project database)
+
+1. Clone the repository
+
+git clone https://github.com/Flwahaa/End-to-End-Data-Quality-Platform.git
+cd End-to-End-Data-Quality-Platform
+
+2. Configure environment variables
+
+Copy .env.example to .env and update the credentials:
+
+POSTGRES_USER=airflow
+POSTGRES_PASSWORD=your_secure_password
+AIRFLOW_ADMIN_USERNAME=admin
+AIRFLOW_ADMIN_PASSWORD=your_admin_password
+AIRFLOW_ADMIN_EMAIL=admin@example.com
+DB_HOST=host.docker.internal
+DB_PORT=5432
+DB_NAME=data_quality_db
+DB_USER=postgres
+DB_PASSWORD=your_postgresql_password
+
+Make sure the project PostgreSQL database exists and the credentials are correct.
+
+3. Start Docker services
+
+Initialize Airflow:
+
+docker compose up airflow-init
+
+Start the services:
+
+docker compose up -d
+
+4. Generate the Salesforce dataset
+
+Install the dataset generator dependencies inside the Airflow environment and generate the source database:
+
+docker compose exec airflow-scheduler pip install -e /opt/airflow/project/dataset_generator
+docker compose exec airflow-scheduler bash -c "cd /opt/airflow/project/dataset_generator && python main.py generate"
+
+5. Access Airflow
+
+Open:
+
+http://localhost:8081
+
+Log in using the Airflow admin credentials configured in .env.
+
+Trigger the end_to_end_data_quality_pipeline DAG to execute the workflow.
+
+Repository Structure
+
+.
+├── airflow/
+│   └── dags/
+├── dataset_generator/
+├── data/
+├── dashboards/
+├── sql/
+├── src/
+├── docker-compose.yaml
+├── requirements.txt
+└── Data-Quality-Dashboard.pbix
+
+Author
+
+Flwah 
+
+GitHub: Flwahaa
