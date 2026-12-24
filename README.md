@@ -161,10 +161,10 @@ Repository Structure
 ├── airflow/
 │   └── dags/
 ├── dataset_generator/
-├── data/
-├── dashboards/
 ├── sql/
 ├── src/
+├── .env.example
+├── .gitignore
 ├── docker-compose.yaml
 ├── requirements.txt
 └── Data-Quality-Dashboard.pbix
