@@ -79,9 +79,13 @@ Prerequisites
 git clone https://github.com/Flwahaa/End-to-End-Data-Quality-Platform.git
 cd End-to-End-Data-Quality-Platform
 
-2. Configure environment variables
+2. Configure Environment Variables
 
-Copy .env.example to .env and update the credentials:
+Copy the example environment file:
+
+Copy-Item .env.example .env
+
+Open the .env file and update the database credentials and Airflow admin settings:
 
 POSTGRES_USER=airflow
 POSTGRES_PASSWORD=your_secure_password
@@ -94,7 +98,9 @@ DB_NAME=data_quality_db
 DB_USER=postgres
 DB_PASSWORD=your_postgresql_password
 
-Make sure the project PostgreSQL database exists and the credentials are correct.
+Make sure PostgreSQL is running and the data_quality_db database exists before starting the pipeline.
+
+Important: Never commit your .env file or expose database credentials on GitHub.
 
 3. Start Docker services
 
