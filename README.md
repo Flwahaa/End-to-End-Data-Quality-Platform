@@ -33,7 +33,7 @@ The database is organized into two layers:
     * dim_campaign
     * dim_date
 
-SQL scripts are provided to create the warehouse schema and run analytical queries.
+SQL scripts are provided to create the data warehouse schema and tables and run analytical queries.
 
 Technologies Used
 
@@ -86,6 +86,7 @@ The initial dataset analysis identified:
 * 26,296 original records.
 * 12,325 missing values.
 * 3 duplicate records removed during cleaning.
+* 33 orphan references identified during data quality checks.
 * 45 detected opportunity anomalies.
 
 The pipeline generates detailed data quality and analytics reports.
@@ -102,9 +103,10 @@ Prerequisites
 
 * Docker Desktop
 * Git
+* Python 3.12 or later
 * PostgreSQL 16 (for the project database)
 
-1. Clone the repository
+1. Clone the Repository
 
 git clone https://github.com/Flwahaa/End-to-End-Data-Quality-Platform.git
 cd End-to-End-Data-Quality-Platform
@@ -113,7 +115,13 @@ cd End-to-End-Data-Quality-Platform
 
 Copy the example environment file:
 
+Windows (PowerShell):
+
 Copy-Item .env.example .env
+
+Linux/macOS:
+
+cp .env.example .env
 
 Open the .env file and update the database credentials and Airflow admin settings:
 
@@ -134,13 +142,13 @@ Important: Never commit your .env file or expose database credentials on GitHub.
 
 3. Prepare the PostgreSQL Database
 
-Make sure PostgreSQL 16 is running and create the project database if it does not already exist:
+Make sure PostgreSQL 16 is running.
+
+Connect to the default postgres database and create the project database if it does not already exist:
 
 CREATE DATABASE data_quality_db;
 
-The project uses this database to store migrated Salesforce staging tables.
-
-To create the data warehouse schema and tables, execute:
+Next, connect to data_quality_db and execute the following SQL script to create the Data Warehouse schema and tables:
 
 sql/create_warehouse.sql
 
@@ -148,7 +156,9 @@ The analytical queries are available in:
 
 sql/analysis.sql
 
-4. Start Docker services
+The project pipeline migrates Salesforce source tables into the PostgreSQL staging layer. The provided SQL scripts define the Data Warehouse tables and analytical queries.
+
+4. Start Docker Services
 
 Initialize Airflow:
 
@@ -162,18 +172,16 @@ docker compose up -d
 
 The dataset generator runs in a separate Python environment to avoid dependency conflicts with Apache Airflow.
 
-Install Python 3.12 or later.
-
 Create and activate a virtual environment:
 
 cd dataset_generator
 python -m venv .venv
 
-On Windows:
+Windows:
 
 .venv\Scripts\Activate.ps1
 
-On Linux/macOS:
+Linux/macOS:
 
 source .venv/bin/activate
 
@@ -213,10 +221,11 @@ Repository Structure
 ├── .gitignore
 ├── docker-compose.yaml
 ├── requirements.txt
-└── Data-Quality-Dashboard.pbix
+├── Data-Quality-Dashboard.pbix
+└── README.md
 
 Author
 
-Flwah 
+Flwah
 
 GitHub: Flwahaa
