@@ -64,7 +64,9 @@ The pipeline generates detailed data quality and analytics reports.
 
 Dashboard
 
-The project includes a Power BI dashboard (Data-Quality-Dashboard.pbix) for exploring data quality metrics and business performance indicators.
+The project includes an interactive Power BI dashboard built manually to visualize data quality metrics and business performance indicators.
+
+Dashboard file: Data-Quality-Dashboard.pbix
 
 Getting Started
 
