@@ -20,6 +20,21 @@ The platform follows an end-to-end workflow:
 6. Data Analytics: Calculate business KPIs and identify anomalies.
 7. Reporting: Generate automated reports and dashboards.
 
+Database Design
+
+The project uses PostgreSQL to store migrated Salesforce data and support analytical workloads.
+
+The database is organized into two layers:
+
+* Staging Layer: Stores the 13 source Salesforce tables migrated from the SQLite database, using stg_ table prefixes.
+* Data Warehouse Layer: Uses a dimensional model with fact and dimension tables, including:
+    * fact_opportunity
+    * dim_account
+    * dim_campaign
+    * dim_date
+
+SQL scripts are provided to create the warehouse schema and run analytical queries.
+
 Technologies Used
 
 * Python – Data processing, cleaning, validation, and analytics.
@@ -49,6 +64,19 @@ Key Features
 * Business KPI generation.
 * Automated quality reports.
 * Interactive Power BI dashboard.
+
+Generated Reports
+
+The pipeline generates automated reports, including:
+
+* Data cleaning and validation reports.
+* Data quality issue summaries.
+* Opportunity KPI reports.
+* Monthly and yearly opportunity trends.
+* Campaign and account performance reports.
+* Anomaly detection summaries and detailed records.
+
+Reports are saved under data/staging/ in organized output folders.
 
 Project Results
 
@@ -104,7 +132,23 @@ Make sure PostgreSQL is running and the data_quality_db database exists before s
 
 Important: Never commit your .env file or expose database credentials on GitHub.
 
-3. Start Docker services
+3. Prepare the PostgreSQL Database
+
+Make sure PostgreSQL 16 is running and create the project database if it does not already exist:
+
+CREATE DATABASE data_quality_db;
+
+The project uses this database to store migrated Salesforce staging tables.
+
+To create the data warehouse schema and tables, execute:
+
+sql/create_warehouse.sql
+
+The analytical queries are available in:
+
+sql/analysis.sql
+
+4. Start Docker services
 
 Initialize Airflow:
 
@@ -114,7 +158,7 @@ Start the services:
 
 docker compose up -d
 
-4. Generate the Salesforce Dataset
+5. Generate the Salesforce Dataset
 
 The dataset generator runs in a separate Python environment to avoid dependency conflicts with Apache Airflow.
 
@@ -147,7 +191,7 @@ dataset_generator/outputs/latest/
 
 The generated database is automatically accessible to Airflow through the Docker volume mount.
 
-5. Access Airflow
+6. Access Airflow
 
 Open:
 
