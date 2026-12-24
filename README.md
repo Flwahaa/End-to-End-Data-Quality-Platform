@@ -106,12 +106,38 @@ Start the services:
 
 docker compose up -d
 
-4. Generate the Salesforce dataset
+4. Generate the Salesforce Dataset
 
-Install the dataset generator dependencies inside the Airflow environment and generate the source database:
+The dataset generator runs in a separate Python environment to avoid dependency conflicts with Apache Airflow.
 
-docker compose exec airflow-scheduler pip install -e /opt/airflow/project/dataset_generator
-docker compose exec airflow-scheduler bash -c "cd /opt/airflow/project/dataset_generator && python main.py generate"
+Install Python 3.12 or later.
+
+Create and activate a virtual environment:
+
+cd dataset_generator
+python -m venv .venv
+
+On Windows:
+
+.venv\Scripts\Activate.ps1
+
+On Linux/macOS:
+
+source .venv/bin/activate
+
+Install the generator:
+
+pip install -e .
+
+Generate the Salesforce dataset:
+
+python main.py generate
+
+The generated SQLite database and dataset files will be available in:
+
+dataset_generator/outputs/latest/
+
+The generated database is automatically accessible to Airflow through the Docker volume mount.
 
 5. Access Airflow
 
