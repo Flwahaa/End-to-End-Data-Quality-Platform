@@ -1,26 +1,26 @@
-End-to-End Data Quality Analytics Platform
+**End-to-End Data Quality Analytics Platform**
 
 An end-to-end data quality and analytics platform designed to validate, clean, analyze, and monitor synthetic Salesforce CRM data through an automated data pipeline.
 
-Project Overview
+**Project Overview**
 
 This project implements an automated workflow for processing Salesforce CRM data and identifying data quality issues such as missing values, duplicate records, inconsistent values, and anomalies.
 
 It combines Python, SQL, PostgreSQL, Apache Airflow, Docker, and Power BI to transform raw CRM data into structured datasets, quality reports, and actionable business insights.
 
-Architecture
+**Architecture**
 
 The platform follows an end-to-end workflow:
 
-1. Data Generation: Generate synthetic Salesforce CRM datasets.
-2. Data Validation: Validate source data and database connectivity.
-3. Data Migration: Load and organize data for downstream processing.
-4. Data Cleaning: Handle missing values, duplicates, and inconsistencies.
-5. Data Quality Analysis: Detect and report data quality issues.
-6. Data Analytics: Calculate business KPIs and identify anomalies.
-7. Reporting: Generate automated reports and dashboards.
+1. **Data Generation:** Generate synthetic Salesforce CRM datasets.
+2. **Data Validation:** Validate source data and database connectivity.
+3. **Data Migration:** Load and organize data for downstream processing.
+4. **Data Cleaning:** Handle missing values, duplicates, and inconsistencies.
+5. **Data Quality Analysis:** Detect and report data quality issues.
+6. **Data Analytics:** Calculate business KPIs and identify anomalies.
+7. **Reporting:** Generate automated reports and dashboards.
 
-Database Design
+**Database Design**
 
 The project uses PostgreSQL to store migrated Salesforce data and support analytical workloads.
 
@@ -35,25 +35,25 @@ The database is organized into two layers:
 
 SQL scripts are provided to create the data warehouse schema and tables and run analytical queries.
 
-Technologies Used
+**Technologies Used**
 
-* Python – Data processing, cleaning, validation, and analytics.
-* SQL – Database queries and analytical transformations.
-* PostgreSQL – Relational database storage.
-* SQLite – Synthetic source database.
-* Apache Airflow – Workflow orchestration and scheduling.
-* Docker & Docker Compose – Containerized environment.
-* Pandas & NumPy – Data manipulation and analysis.
-* Power BI – Interactive data visualization and reporting.
-* Git & GitHub – Version control and project management.
+* **Python** – Data processing, cleaning, validation, and analytics.
+* **SQL** – Database queries and analytical transformations.
+* **PostgreSQL** – Relational database storage.
+* **SQLite** – Synthetic source database.
+* **Apache Airflow** – Workflow orchestration and scheduling.
+* **Docker & Docker Compose** – Containerized environment.
+* **Pandas & NumPy** – Data manipulation and analysis.
+* **Power BI** – Interactive data visualization and reporting.
+* **Git & GitHub** – Version control and project management.
 
-Dataset
+**Dataset**
 
 The project uses synthetic Salesforce CRM data containing 13 related tables:
 
 Account, Lead, Contact, User, Opportunity, OpportunityContactRole, OpportunityHistory, Task, Event, Case, Campaign, CampaignMember, and Contract.
 
-Key Features
+**Key Features**
 
 * Automated end-to-end data pipeline.
 * Data validation and database connectivity checks.
@@ -65,7 +65,7 @@ Key Features
 * Automated quality reports.
 * Interactive Power BI dashboard.
 
-Generated Reports
+**Generated Reports**
 
 The pipeline generates automated reports, including:
 
@@ -78,7 +78,7 @@ The pipeline generates automated reports, including:
 
 Reports are saved under data/staging/ in organized output folders.
 
-Project Results
+**Project Results**
 
 The initial dataset analysis identified:
 
@@ -91,27 +91,27 @@ The initial dataset analysis identified:
 
 The pipeline generates detailed data quality and analytics reports.
 
-Dashboard
+**Dashboard**
 
 The project includes an interactive Power BI dashboard built manually to visualize data quality metrics and business performance indicators.
 
 Dashboard file: Data-Quality-Dashboard.pbix
 
-Getting Started
+**Getting Started**
 
-Prerequisites
+**Prerequisites**
 
 * Docker Desktop
 * Git
 * Python 3.12 or later
 * PostgreSQL 16 (for the project database)
 
-1. Clone the Repository
+**1. Clone the Repository**
 
 git clone https://github.com/Flwahaa/End-to-End-Data-Quality-Platform.git
 cd End-to-End-Data-Quality-Platform
 
-2. Configure Environment Variables
+**2. Configure Environment Variables**
 
 Copy the example environment file:
 
@@ -140,7 +140,7 @@ Make sure PostgreSQL is running and the data_quality_db database exists before s
 
 Important: Never commit your .env file or expose database credentials on GitHub.
 
-3. Prepare the PostgreSQL Database
+**3. Prepare the PostgreSQL Database**
 
 Make sure PostgreSQL 16 is running.
 
@@ -158,7 +158,7 @@ sql/analysis.sql
 
 The project pipeline migrates Salesforce source tables into the PostgreSQL staging layer. The provided SQL scripts define the Data Warehouse tables and analytical queries.
 
-4. Start Docker Services
+**4. Start Docker Services**
 
 Initialize Airflow:
 
@@ -168,7 +168,7 @@ Start the services:
 
 docker compose up -d
 
-5. Generate the Salesforce Dataset
+**5. Generate the Salesforce Dataset**
 
 The dataset generator runs in a separate Python environment to avoid dependency conflicts with Apache Airflow.
 
@@ -199,7 +199,7 @@ dataset_generator/outputs/latest/
 
 The generated database is automatically accessible to Airflow through the Docker volume mount.
 
-6. Access Airflow
+**6. Access Airflow**
 
 Open:
 
@@ -209,7 +209,7 @@ Log in using the Airflow admin credentials configured in .env.
 
 Trigger the end_to_end_data_quality_pipeline DAG to execute the workflow.
 
-Repository Structure
+**Repository Structure**
 
 .
 ├── airflow/
@@ -224,8 +224,8 @@ Repository Structure
 ├── Data-Quality-Dashboard.pbix
 └── README.md
 
-Author
+**Author**
 
-Flwah
+**Flwah**
 
 GitHub: Flwahaa
