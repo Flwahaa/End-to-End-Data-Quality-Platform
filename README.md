@@ -117,7 +117,7 @@ docker compose exec airflow-scheduler bash -c "cd /opt/airflow/project/dataset_g
 
 Open:
 
-http://localhost:8081
+http://localhost:8080
 
 Log in using the Airflow admin credentials configured in .env.
 
