@@ -3,8 +3,9 @@
 .env.*
 !.env.example
 
-# Python virtual environment
+# Python virtual environments
 .venv/
+**/.venv/
 
 # Python cache
 __pycache__/
@@ -27,30 +28,9 @@ airflow/logs/
 data/staging/
 data/processed/
 processed_backup/
+dataset_generator/outputs/
 
 # Temporary files
 *.log
 .DS_Store
 Thumbs.db
-
-Generated dataset files
-
-dataset_generator/outputs/
-
-Python virtual environments
-
-.venv/
-**/.venv/
-
-Python cache
-
-pycache/
-*.py[cod]
-
-Environment variables
-
-.env
-
-Airflow logs
-
-airflow/logs/
